@@ -1,6 +1,6 @@
-# TypeScript Katas Starter
+# TypeScript Katas Starter (pnpm + Vitest)
 
-This is a basic starter repository for doing katas in TypeScript, with tests using [Jest](https://jestjs.io/docs/getting-started). 
+This is a basic starter repository for doing katas in TypeScript, using [Vitest](https://vitest.dev/) as the test runner and [pnpm](https://pnpm.io) as the package manager.
 
 - Write your kata solutions in the `app` directory.
 - Write test files in the `tests` directory.
@@ -11,32 +11,62 @@ This is a basic starter repository for doing katas in TypeScript, with tests usi
 
 ## Getting started
 
-Install dependencies
+Install dependencies (requires Node and pnpm):
 
 ```sh
-npm install
+pnpm install
 ```
 
 ## Running tests
 
-To run all tests
+Run the full test suite with coverage:
 
 ```sh
-npm run test
+pnpm test
 ```
 
-To run all tests in watch mode
+Watch mode (reruns on file changes):
 
 ```sh
-npm run test:watch
+pnpm run test:watch
 ```
 
-To run one test
+Run a single test by name (pattern):
+
 ```sh
-npm run test <testname>
+pnpm vitest -t subtract
 ```
 
-E.g.
+Alternatively, run a specific file:
+
 ```sh
-npm run test subtract
+pnpm vitest tests/subtract.spec.ts
+```
+
+Coverage reports are generated using V8 (text output and HTML in `coverage/`).
+
+## Notes
+
+- Path alias `@/*` → `app/*` is configured in `vite.config.ts`, so imports like `import { sum } from '@/sum'` work in tests and source files.
+- If you see "The CJS build of Vite's Node API is deprecated" when running tests: this project is configured as ESM by default to avoid it. Specifically: package.json sets `"type": "module"`, and tsconfig uses `"module": "ESNext"` and `"moduleResolution": "Bundler"`. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated
+- Type checking without emitting JavaScript:
+
+```sh
+pnpm run typecheck
+```
+
+
+## pnpm via Corepack
+
+If you don't have pnpm installed locally, you can use Corepack (bundled with recent Node versions):
+
+```sh
+corepack enable
+```
+
+Then install and run tests as usual:
+
+```sh
+pnpm install
+pnpm test
 ```
